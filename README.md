@@ -1,0 +1,15 @@
+# Aashna Shringi — 3D Digital Marketing Portfolio
+
+Interactive 3D presentation portfolio for **Aashna Shringi** (Social Media Marketing Executive | Digital Marketing).
+
+## Features
+- **Real-Time 3D WebGL Hero Stage:** Mouse- and scroll-reactive Three.js 3D hospitality prism and particle field.
+- **Interactive 3D Property Performance Stage:** Drag-to-orbit and click-to-inspect 3D bar visualizer across 7 documented hospitality accounts (`Nature`, `Arany`, `Marugh Jaisal`, `Dev`, `Saga`, `Sury`, `Marucasa`) with **Views** and **Reach** toggle.
+- **Complete Resume Showcase:** Expand Hotels (`April 2026 – Present`) achievements (`1.4M+` views, `130+` leads, `10+` properties, `150+` monthly posts & reels), core skills, tools & platforms, and education.
+- **Connected Mail & Resume Download:** Direct inbox inquiry form, Gmail Web compose, default mailto fallback, one-click contact copy, and downloadable PDF resume (`assets/Aashna_Shringi_Resume.pdf`).
+
+## Live Hosting (GitHub Pages)
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
+4. Your live link will be available at `https://shringiaashita-beep.github.io/Aashna-protfolio/`.

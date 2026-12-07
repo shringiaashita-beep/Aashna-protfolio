@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aashna Shringi — Social Media & Digital Marketing 3D Portfolio</title>
+  <meta name="description" content="Interactive 3D portfolio of Aashna Shringi, Social Media Marketing Executive & Digital Marketer with 1.4M+ views and 130+ leads across 10+ hotel and resort brands." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Three.js 3D Stage -->
+  <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <a href="#hero" class="brand-mark" aria-label="Aashna Shringi Home">
+      <span class="brand-monogram">AS</span>
+      <span class="brand-text">
+        <strong>Aashna Shringi</strong>
+        <small>Digital Marketing Portfolio</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <a href="#campaigns">Campaigns</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills &amp; Tools</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Hire Me</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="assets/Aashna_Shringi_Resume.pdf" download="Aashna_Shringi_Resume.pdf" class="btn btn-ghost">
+        <span>Resume PDF</span>
+      </a>
+      <a href="#contact" class="btn btn-primary">Contact</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <a href="#campaigns">Campaigns (1.4M+ Views)</a>
+    <a href="#experience">Experience at Expand Hotels</a>
+    <a href="#skills">Core Skills &amp; Platforms</a>
+    <a href="#education">Education &amp; Training</a>
+    <a href="#contact">Contact &amp; Resume</a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="availability-pill">
+            <span class="pulse-dot"></span>
+            <span>Social Media Marketing Executive • Bhilwara, Rajasthan</span>
+          </div>
+
+          <h1 class="hero-title">
+            Turning hospitality feeds into
+            <span class="accent-gradient">1.4M+ views</span>
+            &amp; measurable bookings.
+          </h1>
+
+          <p class="hero-summary">
+            I’m <strong>Aashna Shringi</strong> — a Social Media &amp; Digital Marketing professional managing portfolios across <strong>10+ hotel and resort brands</strong>. Combining creative content planning, trend-driven Reels, Meta Ads support, influencer coordination, and disciplined lead tracking, I’ve delivered <strong>1.4M+ views</strong> and <strong>130+ qualified leads</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#campaigns" class="btn btn-primary btn-lg">Explore 3D Campaign Proof</a>
+            <a href="assets/Aashna_Shringi_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-lg">View Resume PDF</a>
+          </div>
+
+          <div class="hero-quick-meta">
+            <button type="button" class="copy-chip" data-copy="aashnashringi2803@gmail.com" title="Copy email">
+              <span class="chip-label">Email</span>
+              <span>aashnashringi2803@gmail.com</span>
+            </button>
+            <button type="button" class="copy-chip" data-copy="+91 8302718382" title="Copy phone number">
+              <span class="chip-label">Phone</span>
+              <span>+91 8302718382</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Floating Recruiter Deck -->
+        <div class="hero-stage-col">
+          <div class="tilt-card hero-deck-card" data-tilt>
+            <div class="deck-glare"></div>
+            <div class="deck-layer-bg"></div>
+
+            <div class="deck-top-bar">
+              <span class="mono-tag">PORTFOLIO BRIEF // 2026</span>
+              <span class="status-badge">Available for Roles</span>
+            </div>
+
+            <div class="deck-identity">
+              <div class="avatar-orbit">
+                <div class="orbit-ring"></div>
+                <div class="avatar-core">AS</div>
+              </div>
+              <div>
+                <h2>Aashna Shringi</h2>
+                <p>Social Media Executive @ Expand Hotels</p>
+              </div>
+            </div>
+
+            <div class="kpi-3d-grid">
+              <div class="kpi-tile" data-depth="28">
+                <span class="kpi-value" data-count="1.4" data-suffix="M+" data-decimals="1">1.4M+</span>
+                <span class="kpi-label">Total Views</span>
+              </div>
+              <div class="kpi-tile" data-depth="36">
+                <span class="kpi-value" data-count="130" data-suffix="+" data-decimals="0">130+</span>
+                <span class="kpi-label">Booking Leads</span>
+              </div>
+              <div class="kpi-tile" data-depth="24">
+                <span class="kpi-value" data-count="10" data-suffix="+" data-decimals="0">10+</span>
+                <span class="kpi-label">Hotel &amp; Resort Brands</span>
+              </div>
+              <div class="kpi-tile" data-depth="32">
+                <span class="kpi-value" data-count="150" data-suffix="+" data-decimals="0">150+</span>
+                <span class="kpi-label">Monthly Posts &amp; Reels</span>
+              </div>
+            </div>
+
+            <div class="deck-footer-strip">
+              <span>Instagram &amp; Facebook</span>
+              <span>•</span>
+              <span>Meta Ads</span>
+              <span>•</span>
+              <span>Influencer Collabs</span>
+              <span>•</span>
+              <span>SEO &amp; WordPress</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <span>Scroll to inspect 3D campaign analytics</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 3D PROPERTY CAMPAIGN SHOWCASE -->
+    <section id="campaigns" class="section campaigns-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Verified Campaign Log • Hospitality Portfolio</span>
+          <h2>Property-by-Property 3D Performance Stage</h2>
+          <p class="section-lead">
+            Hover, click, or drag the 3D WebGL stage to inspect documented Views and Reach across 7 hospitality properties — part of the 10+ hotel &amp; resort portfolio driving 1.4M+ total views and 130+ leads.
+          </p>
+        </div>
+
+        <div class="campaigns-layout">
+          <!-- Interactive Three.js 3D Bar & Monolith Visualizer -->
+          <div class="stage-panel tilt-subtle">
+            <div class="stage-toolbar">
+              <div class="stage-hint">
+                <span class="dot-gold"></span>
+                <span>Interactive 3D Stage — Drag to orbit or select a property</span>
+              </div>
+              <div class="metric-toggle" role="group" aria-label="3D Chart Metric">
+                <button type="button" class="toggle-btn active" data-metric="views">Views</button>
+                <button type="button" class="toggle-btn" data-metric="reach">Reach</button>
+              </div>
+            </div>
+
+            <div class="webgl-box">
+              <canvas id="property-3d-canvas" aria-label="Interactive 3D property performance bar chart"></canvas>
+              <div class="selected-overlay" id="selected-property-hud">
+                <span class="hud-tag">Selected Property</span>
+                <h3 id="hud-name">Nature</h3>
+                <div class="hud-stats">
+                  <div>
+                    <small>Views</small>
+                    <strong id="hud-views">975.7K</strong>
+                  </div>
+                  <div>
+                    <small>Reach</small>
+                    <strong id="hud-reach">21.8K</strong>
+                  </div>
+                </div>
+                <p id="hud-note">Flagship viral property accounting for 975.7K views through trend-aligned hospitality reels and consistent brand storytelling.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Cards Selector -->
+          <div class="property-list-panel">
+            <div class="property-list-header">
+              <span>Documented Property Breakdown</span>
+              <span class="mono-tag">7 Tracked Accounts</span>
+            </div>
+
+            <div class="property-cards" id="property-cards">
+              <!-- Populated and synchronized with JS for seamless 3D sync -->
+            </div>
+
+            <div class="portfolio-footnote">
+              <strong>Portfolio Scope:</strong> Figures above reflect tracked property-level logs (1.31M+ views across these 7 accounts alone) within Aashna’s broader 10+ property portfolio totaling <strong>1.4M+ views</strong> and <strong>130+ leads</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Work Experience</span>
+          <h2>Social Media Executive — Expand Hotels</h2>
+          <p class="section-lead">
+            <strong>April 2026 – Present</strong> • Managing end-to-end Instagram &amp; Facebook social media strategy, content calendars, paid campaign support, and lead generation across 10+ hotel and resort properties.
+          </p>
+        </div>
+
+        <div class="experience-banner tilt-card" data-tilt>
+          <div class="exp-meta">
+            <div>
+              <span class="mono-tag">CURRENT ROLE</span>
+              <h3>Expand Hotels — Hospitality &amp; Resort Marketing</h3>
+            </div>
+            <div class="exp-pill-group">
+              <span class="exp-pill">April 2026 – Present</span>
+              <span class="exp-pill accent">10+ Properties</span>
+              <span class="exp-pill">Instagram &amp; Facebook</span>
+            </div>
+          </div>
+
+          <div class="responsibility-grid">
+            <article class="resp-card">
+              <div class="resp-icon">01</div>
+              <h4>1.4M+ Views &amp; Trend-Driven Growth</h4>
+              <p>Achieved <strong>1.4M+ views</strong> across 10+ hotel and resort properties through strategic content planning, trend-based postings, and audience engagement initiatives.</p>
+            </article>
+
+            <article class="resp-card">
+              <div class="resp-icon">02</div>
+              <h4>150+ Monthly Posts &amp; Reels</h4>
+              <p>Planned monthly content calendars and published <strong>150+ posts and reels monthly</strong> — coordinating Reels, Stories, static posts, and promotional creatives true to each brand’s voice and identity.</p>
+            </article>
+
+            <article class="resp-card">
+              <div class="resp-icon">03</div>
+              <h4>Meta Ads &amp; Post Boosting Support</h4>
+              <p>Supported basic <strong>Meta Ads campaigns</strong> and post boosting, handling audience selection, targeting, and ongoing campaign performance monitoring.</p>
+            </article>
+
+            <article class="resp-card">
+              <div class="resp-icon">04</div>
+              <h4>Influencer &amp; Creator Collaborations</h4>
+              <p>Facilitated influencer and creator partnerships — reviewing creator profiles, coordinating shoots and deliverables, and tracking campaign outputs.</p>
+            </article>
+
+            <article class="resp-card">
+              <div class="resp-icon">05</div>
+              <h4>130+ Leads &amp; Booking Coordination</h4>
+              <p>Generated <strong>130+ enquiries and leads</strong> across 10+ properties, tracked systematically through lead sheets and booking-related coordination to support sales and reservation teams.</p>
+            </article>
+
+            <article class="resp-card">
+              <div class="resp-icon">06</div>
+              <h4>Research, Reporting &amp; Multi-Channel</h4>
+              <p>Researched competitors and content trends for fresh campaign ideas, prepared management reports on views, reach, and engagement, and assisted with <strong>promotional emailers</strong> and <strong>Pinterest content</strong>.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TOOLS MATRIX -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Capabilities &amp; Stack</span>
+          <h2>Core Skills &amp; Marketing Platforms</h2>
+          <p class="section-lead">
+            A balanced blend of creative storytelling, paid campaign support, web fundamentals, and structured performance reporting.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter skills">
+          <button type="button" class="filter-btn active" data-filter="all">All Capabilities</button>
+          <button type="button" class="filter-btn" data-filter="social">Social Media</button>
+          <button type="button" class="filter-btn" data-filter="paid">Paid &amp; Influencer</button>
+          <button type="button" class="filter-btn" data-filter="digital">Digital &amp; Web</button>
+          <button type="button" class="filter-btn" data-filter="analytics">Analytics &amp; Tools</button>
+        </div>
+
+        <div class="skills-3d-grid" id="skills-grid">
+          <div class="skill-card tilt-card" data-tilt data-category="social">
+            <span class="skill-tag">Social Media Management</span>
+            <h3>Instagram &amp; Facebook Growth</h3>
+            <ul>
+              <li>Instagram &amp; Facebook Page Management</li>
+              <li>Content Strategy &amp; Brand Voice Alignment</li>
+              <li>Monthly Content Calendar Planning</li>
+              <li>Reels, Stories &amp; Static Posts Production</li>
+            </ul>
+          </div>
+
+          <div class="skill-card tilt-card" data-tilt data-category="paid">
+            <span class="skill-tag">Paid &amp; Influencer Marketing</span>
+            <h3>Meta Ads &amp; Creator Collabs</h3>
+            <ul>
+              <li>Meta Ads (Basic: Post Boosting, Audience Targeting, Campaign Support)</li>
+              <li>Influencer &amp; Creator Coordination</li>
+              <li>Creator Profile Review &amp; Deliverable Tracking</li>
+              <li>Promotional Campaign Creatives</li>
+            </ul>
+          </div>
+
+          <div class="skill-card tilt-card" data-tilt data-category="digital">
+            <span class="skill-tag">Digital Marketing &amp; Web</span>
+            <h3>Search, Email &amp; WordPress</h3>
+            <ul>
+              <li>SEO Fundamentals &amp; Keyword Research</li>
+              <li>Promotional Emailers &amp; Campaign Support</li>
+              <li>Pinterest Marketing for Hospitality</li>
+              <li>WordPress Page Building (Elementor)</li>
+            </ul>
+          </div>
+
+          <div class="skill-card tilt-card" data-tilt data-category="analytics">
+            <span class="skill-tag">Analytics &amp; Reporting</span>
+            <h3>Research, Leads &amp; KPIs</h3>
+            <ul>
+              <li>Competitor &amp; Content Trend Research</li>
+              <li>Lead &amp; Enquiry Tracking (Lead Sheets)</li>
+              <li>Performance Reporting (Views, Reach, Engagement)</li>
+              <li>Booking Team Coordination</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tools & Platforms Orbit Strip -->
+        <div class="tools-showcase">
+          <div class="tools-header">
+            <span class="mono-tag">TOOLS &amp; PLATFORMS</span>
+            <span>Daily workflow ecosystem</span>
+          </div>
+          <div class="tools-pills">
+            <div class="tool-pill"><strong>Canva</strong><span>Visuals &amp; Reels Covers</span></div>
+            <div class="tool-pill"><strong>Meta Business Suite</strong><span>Scheduling &amp; Insights</span></div>
+            <div class="tool-pill"><strong>Instagram &amp; Facebook</strong><span>Multi-Brand Management</span></div>
+            <div class="tool-pill"><strong>Pinterest</strong><span>Hospitality Discovery</span></div>
+            <div class="tool-pill"><strong>WordPress (Elementor)</strong><span>Web &amp; Landing Pages</span></div>
+            <div class="tool-pill"><strong>Google Search Console</strong><span>Search Visibility</span></div>
+            <div class="tool-pill"><strong>Google Analytics</strong><span>Beginner Proficiency</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & ANALYTICAL EDGE -->
+    <section id="education" class="section education-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Academic Foundation &amp; Training</span>
+          <h2>Science-Trained Analytical Precision</h2>
+          <p class="section-lead">
+            Combining postgraduate analytical rigor from Chemistry with structured Digital Marketing training and fluency in English and Hindi.
+          </p>
+        </div>
+
+        <div class="edu-grid">
+          <article class="edu-card tilt-card" data-tilt>
+            <div class="edu-score">80%</div>
+            <span class="mono-tag">POSTGRADUATE DEGREE</span>
+            <h3>Master’s in Chemistry</h3>
+            <p class="edu-inst">Sangam University</p>
+            <p class="edu-desc">Strong quantitative foundation in structured observation, experimentation, and pattern analysis — applied daily to content testing and KPI tracking.</p>
+          </article>
+
+          <article class="edu-card tilt-card" data-tilt>
+            <div class="edu-score">70%</div>
+            <span class="mono-tag">UNDERGRADUATE DEGREE</span>
+            <h3>Bachelor’s in Science</h3>
+            <p class="edu-inst">MDS University</p>
+            <p class="edu-desc">Built disciplined research habits, clear scientific communication, and data-first problem solving.</p>
+          </article>
+
+          <article class="edu-card tilt-card highlight-edu" data-tilt>
+            <div class="edu-score">CERT</div>
+            <span class="mono-tag">SPECIALIZED TRAINING</span>
+            <h3>Digital Marketing Course</h3>
+            <p class="edu-inst">Samyak</p>
+            <p class="edu-desc">Hands-on training across social media marketing, SEO fundamentals, keyword research, WordPress (Elementor), emailers, and campaign analytics.</p>
+          </article>
+        </div>
+
+        <div class="languages-bar">
+          <div>
+            <span class="mono-tag">LANGUAGES</span>
+            <strong>English &amp; Hindi</strong>
+            <span class="lang-note">Fluent bilingual copywriting, creator coordination, and client communication</span>
+          </div>
+          <div>
+            <span class="mono-tag">BASE LOCATION</span>
+            <strong>Bhilwara, Rajasthan</strong>
+            <span class="lang-note">Open to on-site, hybrid, and remote opportunities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & RECRUITER ACTION DECK -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-card tilt-card" data-tilt>
+          <div class="contact-left">
+            <span class="eyebrow">Ready to Contribute</span>
+            <h2>Let’s grow your brand’s reach, engagement &amp; leads.</h2>
+            <p>
+              Looking for a dependable Social Media Marketing Executive or Digital Marketer who can plan 150+ monthly creatives, manage multi-brand calendars, coordinate influencers, and track real leads? Let’s connect.
+            </p>
+
+            <div class="contact-direct-grid">
+              <div class="contact-item">
+                <span class="mono-tag">EMAIL</span>
+                <a href="mailto:aashnashringi2803@gmail.com">aashnashringi2803@gmail.com</a>
+                <button type="button" class="mini-copy" data-copy="aashnashringi2803@gmail.com">Copy</button>
+              </div>
+              <div class="contact-item">
+                <span class="mono-tag">PHONE / WHATSAPP</span>
+                <a href="tel:+918302718382">+91 8302718382</a>
+                <button type="button" class="mini-copy" data-copy="+91 8302718382">Copy</button>
+              </div>
+              <div class="contact-item">
+                <span class="mono-tag">LOCATION</span>
+                <span>Bhilwara, Rajasthan</span>
+              </div>
+              <div class="contact-item">
+                <span class="mono-tag">RESUME PDF</span>
+                <a href="assets/Aashna_Shringi_Resume.pdf" download="Aashna_Shringi_Resume.pdf">Download Aashna_Shringi_Resume.pdf</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <form id="recruiter-form" class="recruiter-form">
+              <h3>Send Interview / Role Inquiry</h3>
+              <label>
+                <span>Your Name &amp; Company</span>
+                <input type="text" id="recruiter-name" name="name" placeholder="e.g., Priya Mehta, Brand Studio" required />
+              </label>
+              <label>
+                <span>Your Email (for reply)</span>
+                <input type="email" id="recruiter-email" name="email" placeholder="e.g., hr@company.com" required />
+              </label>
+              <label>
+                <span>Role / Opportunity</span>
+                <input type="text" id="recruiter-role" name="role" placeholder="e.g., Social Media Marketing Executive" required />
+              </label>
+              <label>
+                <span>Message</span>
+                <textarea id="recruiter-msg" name="message" rows="3" placeholder="Share interview details, location, or campaign goals..."></textarea>
+              </label>
+              <button type="submit" id="recruiter-submit" class="btn btn-primary btn-full">Send Directly to Aashna’s Inbox</button>
+              <div class="form-alt-actions">
+                <button type="button" id="send-gmail-btn" class="btn btn-outline btn-sm">Open in Gmail Web</button>
+                <button type="button" id="send-mailto-btn" class="btn btn-ghost btn-sm">Default Mail App</button>
+              </div>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <p class="form-note">Delivered directly to aashnashringi2803@gmail.com</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Aashna Shringi</strong> — Social Media Marketing Executive &amp; Digital Marketer</p>
+      <div class="footer-links">
+        <a href="#hero">Top</a>
+        <a href="#campaigns">3D Campaigns</a>
+        <a href="assets/Aashna_Shringi_Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+        <a href="mailto:aashnashringi2803@gmail.com">aashnashringi2803@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification for copy feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

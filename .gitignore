@@ -1,0 +1,7 @@
+# Exclude raw source documents and third-party files from the public web repository
+*.docx
+*.jpeg
+*.jpg
+Aashna_Shringi_Resume_v8 (1).pdf
+.DS_Store
+Thumbs.db
