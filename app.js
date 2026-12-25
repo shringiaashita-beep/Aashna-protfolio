@@ -1022,16 +1022,17 @@
     scene.add(violetLight);
 
     const studioGroup = new THREE.Group();
-    studioGroup.position.set(2.5, 0.1, -1.6);
+    studioGroup.position.set(0, 0.15, -2.0);
     scene.add(studioGroup);
 
-    // 1. Central 3D Vertical Reel Smartphone
+    // 1. Central 3D Vertical Reel Smartphone (placed in visible gap between hero copy & right deck)
     const phoneGroup = new THREE.Group();
-    const bodyGeo = new THREE.BoxGeometry(1.9, 3.7, 0.16);
+    phoneGroup.position.set(-0.35, 0.15, 0.4);
+    const bodyGeo = new THREE.BoxGeometry(1.75, 3.45, 0.16);
     const bodyMat = new THREE.MeshStandardMaterial({
-      color: 0x161736,
-      metalness: 0.78,
-      roughness: 0.22
+      color: 0x1a133d,
+      metalness: 0.75,
+      roughness: 0.2
     });
     const phoneBody = new THREE.Mesh(bodyGeo, bodyMat);
     phoneGroup.add(phoneBody);
@@ -1040,88 +1041,88 @@
     const rimEdges = new THREE.EdgesGeometry(bodyGeo);
     const rimLine = new THREE.LineSegments(
       rimEdges,
-      new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.85 })
+      new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.95 })
     );
     phoneGroup.add(rimLine);
 
     // Glowing 9:16 Reels Studio screen (front & back so rotation always shows content)
     const screenTex = createReelPhoneTexture();
     const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
-    const frontScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 3.48), screenMat);
+    const frontScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.25), screenMat);
     frontScreen.position.z = 0.085;
     phoneGroup.add(frontScreen);
 
-    const backScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 3.48), screenMat);
+    const backScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.25), screenMat);
     backScreen.position.z = -0.085;
     backScreen.rotation.y = Math.PI;
     phoneGroup.add(backScreen);
 
     studioGroup.add(phoneGroup);
 
-    // 2. Orbiting Signal Rings (Multi-Channel Social Distribution)
+    // 2. Wide Orbiting Signal Rings spanning the visible viewport
     const ring1 = new THREE.Mesh(
-      new THREE.TorusGeometry(2.85, 0.022, 16, 100),
-      new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.38 })
+      new THREE.TorusGeometry(4.4, 0.028, 16, 120),
+      new THREE.MeshBasicMaterial({ color: 0xe1306c, transparent: true, opacity: 0.42 })
     );
-    ring1.rotation.x = Math.PI * 0.38;
-    ring1.rotation.y = 0.25;
+    ring1.rotation.x = Math.PI * 0.42;
+    ring1.rotation.y = 0.18;
     studioGroup.add(ring1);
 
     const ring2 = new THREE.Mesh(
-      new THREE.TorusGeometry(3.5, 0.018, 16, 100),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.30 })
+      new THREE.TorusGeometry(5.5, 0.024, 16, 120),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34 })
     );
-    ring2.rotation.x = -Math.PI * 0.32;
-    ring2.rotation.y = -0.35;
+    ring2.rotation.x = -Math.PI * 0.36;
+    ring2.rotation.y = -0.24;
     studioGroup.add(ring2);
 
     // 3. Extruded 3D Social Media Executive Icons (Heart, Play Reel, Hashtag #, Comment DM, Analytics Bars)
     const heartMesh = createHeartMesh();
-    heartMesh.scale.setScalar(0.68);
+    heartMesh.scale.setScalar(0.85);
     studioGroup.add(heartMesh);
 
     const playMesh = createPlayButtonMesh();
-    playMesh.scale.setScalar(0.72);
+    playMesh.scale.setScalar(0.88);
     studioGroup.add(playMesh);
 
     const hashtagMesh = createHashtagMesh();
-    hashtagMesh.scale.setScalar(0.85);
+    hashtagMesh.scale.setScalar(1.05);
     studioGroup.add(hashtagMesh);
 
     const commentMesh = createCommentBubbleMesh();
-    commentMesh.scale.setScalar(0.75);
+    commentMesh.scale.setScalar(0.92);
     studioGroup.add(commentMesh);
 
     const chartGroup = new THREE.Group();
-    [0.45, 0.8, 1.2].forEach((h, i) => {
+    [0.5, 0.9, 1.35].forEach((h, i) => {
       const bar = new THREE.Mesh(
-        new THREE.BoxGeometry(0.18, h, 0.18),
+        new THREE.BoxGeometry(0.22, h, 0.22),
         new THREE.MeshStandardMaterial({
           color: i === 2 ? 0x34d399 : 0xfbbf24,
-          emissive: i === 2 ? 0x0f4c36 : 0x523907,
+          emissive: i === 2 ? 0x125e43 : 0x6b4b09,
           metalness: 0.55,
-          roughness: 0.25
+          roughness: 0.22
         })
       );
-      bar.position.set((i - 1) * 0.26, h / 2 - 0.4, 0);
+      bar.position.set((i - 1) * 0.3, h / 2 - 0.45, 0);
       chartGroup.add(bar);
     });
     studioGroup.add(chartGroup);
 
-    // 4. Orbiting Social Media Executive KPI Badges
+    // 4. Wide Orbiting Social Media Executive KPI Badges (visible around margins & open areas)
     const badges = [
-      { sprite: createSocialBadgeSprite('SOCIAL MEDIA EXEC', 'Instagram & Facebook', '#fb7185'), angle: 0.2, radius: 3.45, yAmp: 0.75, speed: 0.21 },
-      { sprite: createSocialBadgeSprite('1.4M+ VIEWS', 'Reels & Content Strategy', '#fbbf24'), angle: 1.5, radius: 3.55, yAmp: 0.85, speed: 0.19 },
-      { sprite: createSocialBadgeSprite('META ADS MANAGER', '₹0.50 / Profile Visit', '#38bdf8'), angle: 2.9, radius: 3.35, yAmp: 0.65, speed: 0.23 },
-      { sprite: createSocialBadgeSprite('150+ REELS / MO', 'Content Calendars', '#a855f7'), angle: 4.2, radius: 3.6, yAmp: 0.7, speed: 0.2 },
-      { sprite: createSocialBadgeSprite('130+ LEADS', 'Influencers & ROI', '#34d399'), angle: 5.4, radius: 3.3, yAmp: 0.65, speed: 0.22 }
+      { sprite: createSocialBadgeSprite('SOCIAL MEDIA EXEC', 'Instagram & Facebook', '#fb7185'), angle: 0.25, rx: 5.4, ry: 2.3, speed: 0.16 },
+      { sprite: createSocialBadgeSprite('1.4M+ VIEWS', 'Reels & Content Strategy', '#fbbf24'), angle: 1.5, rx: 5.8, ry: 2.6, speed: 0.14 },
+      { sprite: createSocialBadgeSprite('META ADS MANAGER', '₹0.50 / Profile Visit', '#38bdf8'), angle: 2.8, rx: 5.5, ry: 2.2, speed: 0.17 },
+      { sprite: createSocialBadgeSprite('150+ REELS / MO', 'Content Calendars', '#a855f7'), angle: 4.1, rx: 5.9, ry: 2.4, speed: 0.15 },
+      { sprite: createSocialBadgeSprite('130+ LEADS', 'Influencers & ROI', '#34d399'), angle: 5.3, rx: 5.2, ry: 2.5, speed: 0.18 }
     ];
     badges.forEach((b) => studioGroup.add(b.sprite));
 
     // 5. Floating Social Signal Nodes (Instagram Rose, Reels Violet, Meta Blue)
     const signalColors = [0xfb7185, 0xa855f7, 0x38bdf8];
     const signalGroups = signalColors.map((hex) => {
-      const count = 55;
+      const count = 65;
       const positions = new Float32Array(count * 3);
       for (let i = 0; i < count; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 26;
@@ -1132,7 +1133,7 @@
       geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const pts = new THREE.Points(
         geo,
-        new THREE.PointsMaterial({ color: hex, size: 0.085, transparent: true, opacity: 0.52 })
+        new THREE.PointsMaterial({ color: hex, size: 0.10, transparent: true, opacity: 0.62 })
       );
       scene.add(pts);
       return pts;
@@ -1159,36 +1160,36 @@
       const scrollFactor = Math.min(1, window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight));
 
       if (!prefersReducedMotion) {
-        phoneGroup.rotation.y = Math.sin(t * 0.45) * 0.42 + pointerX * 0.35;
-        phoneGroup.rotation.x = Math.cos(t * 0.35) * 0.08 - pointerY * 0.2;
-        phoneGroup.position.y = Math.sin(t * 0.9) * 0.14;
+        phoneGroup.rotation.y = Math.sin(t * 0.45) * 0.55 + pointerX * 0.35;
+        phoneGroup.rotation.x = Math.cos(t * 0.35) * 0.1 - pointerY * 0.2;
+        phoneGroup.position.y = 0.15 + Math.sin(t * 0.9) * 0.18;
 
-        ring1.rotation.z = t * 0.18;
-        ring2.rotation.z = -t * 0.14;
+        ring1.rotation.z = t * 0.15;
+        ring2.rotation.z = -t * 0.12;
 
-        // Orbit extruded 3D social icons around the Reel studio
-        heartMesh.position.set(Math.cos(t * 0.55) * 2.55, Math.sin(t * 0.7) * 1.15 + 0.4, Math.sin(t * 0.55) * 2.2);
+        // Orbit extruded 3D social icons widely across visible screen space
+        heartMesh.position.set(Math.cos(t * 0.42) * 4.9, Math.sin(t * 0.65) * 2.2, Math.sin(t * 0.42) * 1.8);
         heartMesh.rotation.y = t * 0.9;
 
-        playMesh.position.set(Math.cos(t * 0.45 + 1.4) * 2.75, Math.sin(t * 0.6 + 1.1) * 1.0 - 0.3, Math.sin(t * 0.45 + 1.4) * 2.2);
+        playMesh.position.set(Math.cos(t * 0.38 + 1.3) * 5.2, Math.sin(t * 0.55 + 1.1) * 2.1, Math.sin(t * 0.38 + 1.3) * 1.8);
         playMesh.rotation.y = -t * 0.75;
 
-        hashtagMesh.position.set(Math.cos(t * 0.42 + 2.8) * 2.65, Math.sin(t * 0.65 + 0.5) * 1.1, Math.sin(t * 0.42 + 2.8) * 2.1);
+        hashtagMesh.position.set(Math.cos(t * 0.36 + 2.7) * 5.0, Math.sin(t * 0.6 + 0.5) * 2.3, Math.sin(t * 0.36 + 2.7) * 1.8);
         hashtagMesh.rotation.y = t * 0.65;
         hashtagMesh.rotation.x = Math.sin(t * 0.5) * 0.25;
 
-        commentMesh.position.set(Math.cos(t * 0.48 + 4.1) * 2.7, Math.sin(t * 0.55 + 2.4) * 0.95, Math.sin(t * 0.48 + 4.1) * 2.1);
+        commentMesh.position.set(Math.cos(t * 0.4 + 4.0) * 5.1, Math.sin(t * 0.52 + 2.4) * 2.0, Math.sin(t * 0.4 + 4.0) * 1.8);
         commentMesh.rotation.y = -t * 0.6;
 
-        chartGroup.position.set(Math.cos(t * 0.4 + 5.2) * 2.6, Math.sin(t * 0.5 + 2.0) * 0.9, Math.sin(t * 0.4 + 5.2) * 2.1);
+        chartGroup.position.set(Math.cos(t * 0.35 + 5.2) * 4.8, Math.sin(t * 0.48 + 2.0) * 2.1, Math.sin(t * 0.35 + 5.2) * 1.8);
         chartGroup.rotation.y = t * 0.55;
 
         badges.forEach((b) => {
           const a = b.angle + t * b.speed;
           b.sprite.position.set(
-            Math.cos(a) * b.radius,
-            Math.sin(a * 1.3) * b.yAmp,
-            Math.sin(a) * (b.radius * 0.65) - 0.5
+            Math.cos(a) * b.rx,
+            Math.sin(a * 1.2) * b.ry,
+            Math.sin(a) * 1.5 - 0.5
           );
         });
 
@@ -1196,12 +1197,12 @@
           pts.rotation.y = t * (0.018 + idx * 0.006) + pointerX * 0.05;
         });
 
-        // Smoothly glide across background on scroll so all sections enjoy 3D depth
-        studioGroup.position.y = 0.1 - Math.sin(scrollFactor * Math.PI) * 0.6;
-        studioGroup.position.x = window.innerWidth < 900 ? 0 : 2.5 - scrollFactor * 4.4;
+        // Subtle vertical parallax on scroll while staying centered across sections
+        studioGroup.position.y = 0.15 - Math.sin(scrollFactor * Math.PI) * 0.5;
+        studioGroup.position.x = window.innerWidth < 900 ? 0 : Math.sin(scrollFactor * Math.PI) * 0.5;
       }
 
-      camera.position.x += (pointerX * 0.45 - camera.position.x) * 0.04;
+      camera.position.x += (pointerX * 0.5 - camera.position.x) * 0.04;
       camera.position.y += (-pointerY * 0.35 + 0.15 - camera.position.y) * 0.04;
       camera.lookAt(0, 0, -1.5);
 
