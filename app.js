@@ -4,25 +4,28 @@
   const PROPERTIES = [
     {
       id: 'nature',
-      name: 'Nature',
+      name: 'Nature Village Resort Pushkar',
+      shortName: 'Nature Village',
       viewsLabel: '975.7K',
       reachLabel: '21.8K',
       viewsVal: 975.7,
       reachVal: 21.8,
-      note: 'Flagship viral growth property: 975.7K views and 21.8K reach driven by trend-aligned hospitality Reels and brand-consistent storytelling.'
+      note: 'Flagship viral growth property: 975.7K views and 21.8K reach driven by trend-aligned hospitality Reels, wedding carousels, and brand-consistent storytelling.'
     },
     {
       id: 'arany',
-      name: 'Arany',
+      name: 'Aranya by Stories, Jaipur',
+      shortName: 'Aranya',
       viewsLabel: '199.8K',
       reachLabel: '6.9K',
       viewsVal: 199.8,
       reachVal: 6.9,
-      note: 'High-impact resort presence delivering 199.8K views and 6.9K reach via curated Reels, Stories, and visual consistency.'
+      note: 'High-impact resort presence delivering 199.8K views and 6.9K reach via curated wellness & nature Reels, Stories, and visual consistency.'
     },
     {
       id: 'marugh-jaisal',
-      name: 'Marugh Jaisal',
+      name: 'Marugarh Jaisalmer',
+      shortName: 'Marugarh',
       viewsLabel: '55.6K',
       reachLabel: '4.3K',
       viewsVal: 55.6,
@@ -31,16 +34,18 @@
     },
     {
       id: 'dev',
-      name: 'Dev',
+      name: 'Devraj Niwas Udaipur',
+      shortName: 'Devraj Niwas',
       viewsLabel: '39.1K',
       reachLabel: '2.6K',
       viewsVal: 39.1,
       reachVal: 2.6,
-      note: 'Steady multi-format calendar execution achieving 39.1K views and 2.6K reach across Instagram and Facebook.'
+      note: 'Steady multi-format calendar execution achieving 39.1K views and 2.6K reach across Lake Pichola & heritage Reels on Instagram and Facebook.'
     },
     {
       id: 'saga',
-      name: 'Saga',
+      name: 'Sunflower Saga Jaipur',
+      shortName: 'Sunflower Saga',
       viewsLabel: '15.7K',
       reachLabel: '1.7K',
       viewsVal: 15.7,
@@ -49,7 +54,8 @@
     },
     {
       id: 'sury',
-      name: 'Sury',
+      name: 'Suryaansh Jaisalmer',
+      shortName: 'Suryaansh',
       viewsLabel: '14.3K',
       reachLabel: '4.2K',
       viewsVal: 14.3,
@@ -59,6 +65,7 @@
     {
       id: 'marucasa',
       name: 'Marucasa',
+      shortName: 'Marucasa',
       viewsLabel: '9.1K',
       reachLabel: '1.1K',
       viewsVal: 9.1,
@@ -1014,7 +1021,7 @@
       stageGroup.add(bar);
       barMeshes.push(bar);
 
-      const sprite = createTextSprite(prop.name, idx === 0);
+      const sprite = createTextSprite(prop.shortName || prop.name, idx === 0);
       sprite.position.set(spread, 1.5, zCurve);
       stageGroup.add(sprite);
       labelSprites.push(sprite);
@@ -1118,7 +1125,7 @@
       if (lastSelected !== activePropertyIndex) {
         lastSelected = activePropertyIndex;
         labelSprites.forEach((oldSprite, idx) => {
-          const fresh = createTextSprite(PROPERTIES[idx].name, idx === activePropertyIndex);
+          const fresh = createTextSprite(PROPERTIES[idx].shortName || PROPERTIES[idx].name, idx === activePropertyIndex);
           fresh.position.copy(oldSprite.position);
           stageGroup.remove(oldSprite);
           oldSprite.material.map.dispose();
