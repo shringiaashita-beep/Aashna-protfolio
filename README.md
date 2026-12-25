@@ -5,6 +5,7 @@ Interactive 3D presentation portfolio for **Aashna Shringi** (Social Media Marke
 ## Features
 - **Real-Time 3D WebGL Hero Stage:** Mouse- and scroll-reactive Three.js 3D hospitality prism and particle field.
 - **Interactive 3D Property Performance Stage:** Drag-to-orbit and click-to-inspect 3D bar visualizer across 7 documented hospitality accounts (`Nature`, `Arany`, `Marugh Jaisal`, `Dev`, `Saga`, `Sury`, `Marucasa`) with **Views** and **Reach** toggle.
+- **Meta Business Suite Case Studies (17 Posts & Reels):** Interactive filterable 3D cards across 5 named hospitality properties (`Anopura, A Boutique Stay`, `Nature Village Resort Pushkar`, `Aranya by Stories`, `Hotel Devraj Niwas Udaipur`, and `The Kablan Resort Ranthambore`), featuring an **86.0K-view / 886-follow** organic standout and **₹0.50 cost-per-visit** Meta Ads traffic campaign proof.
 - **Complete Resume Showcase:** Expand Hotels (Dhani Corporation) (`April 2026 – Present`) achievements (`1.4M+` views, `130+` leads, `150+` monthly posts & reels across various brand and hospitality portfolios), core skills, tools & platforms, and education.
 - **Connected Mail & Resume Download:** Direct inbox inquiry form, Gmail Web compose, default mailto fallback, one-click contact copy, and downloadable PDF resume (`assets/Aashna_Shringi_Resume.pdf`).
 

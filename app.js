@@ -115,8 +115,12 @@
   }
 
   /* ---------- 3D Pointer Tilt Cards ---------- */
-  if (!prefersReducedMotion) {
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
+  function bindTiltCards(root = document) {
+    if (prefersReducedMotion) return;
+    root.querySelectorAll('[data-tilt]').forEach((card) => {
+      if (card.dataset.tiltBound === '1') return;
+      card.dataset.tiltBound = '1';
+
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
@@ -133,15 +137,440 @@
       });
     });
   }
+  bindTiltCards();
+
+  /* ---------- Meta Business Suite 17-Post Case Studies ---------- */
+  const META_CASE_STUDIES = [
+    // Anopura, A Boutique Stay (Jaipur)
+    {
+      propKey: 'anopura',
+      property: 'Anopura, A Boutique Stay',
+      handle: '@anopura.jaipur • Jamwa Ramgarh',
+      date: '19 August',
+      format: 'Monsoon Post',
+      caption: '“Somewhere between the rain and the quiet, you find yourself. Anopura in the monsoon…”',
+      views: '86.0K',
+      viewsNum: 86044,
+      igViews: 85898,
+      fbViews: 146,
+      interactions: '9.6K',
+      interactionsNum: 9643,
+      likes: '4.7K',
+      comments: '8',
+      shares: '3.1K',
+      saves: '1.8K',
+      follows: 886,
+      featured: true
+    },
+    {
+      propKey: 'anopura',
+      property: 'Anopura, A Boutique Stay',
+      handle: '@anopura.jaipur • Jamwa Ramgarh',
+      date: '29 August',
+      format: 'Boosted Wedding Carousel',
+      caption: '“The most memorable moments are the ones shared with the people we call our own…”',
+      views: '15.3K',
+      viewsNum: 15275,
+      igViews: 15096,
+      fbViews: 179,
+      interactions: '447',
+      interactionsNum: 447,
+      likes: '419',
+      comments: '0',
+      shares: '11',
+      saves: '14',
+      follows: 8,
+      adNote: 'Meta Ad (Traffic-Anopura | Wedding): 2,036 visits @ ₹0.50/visit (₹1,017.85 spent)',
+      featured: true
+    },
+    {
+      propKey: 'anopura',
+      property: 'Anopura, A Boutique Stay',
+      handle: '@anopura.jaipur • Jamwa Ramgarh',
+      date: '13 August',
+      format: 'Monsoon Post',
+      caption: '“It dances today, my heart, like a peacock it dances, it dances…”',
+      views: '12.9K',
+      viewsNum: 12905,
+      igViews: 12759,
+      fbViews: 146,
+      interactions: '161',
+      interactionsNum: 161,
+      likes: '111',
+      comments: '1',
+      shares: '19',
+      saves: '28',
+      follows: 0
+    },
+    // Nature Village Resort Pushkar
+    {
+      propKey: 'nature',
+      property: 'Nature Village Resort Pushkar',
+      handle: '@naturevillageresort • Ajmer',
+      date: '6 October',
+      format: 'Instagram Post',
+      caption: '“Because every venue earns the word unforgettable…” (7.4K unique viewers)',
+      views: '13.6K',
+      viewsNum: 13600,
+      igViews: 13600,
+      fbViews: 0,
+      interactions: '200',
+      interactionsNum: 200,
+      likes: '192',
+      comments: '0',
+      shares: '1',
+      saves: '4',
+      follows: 0
+    },
+    {
+      propKey: 'nature',
+      property: 'Nature Village Resort Pushkar',
+      handle: '@naturevillageresort • Ajmer',
+      date: '28 November',
+      format: 'Wedding Carousel',
+      caption: '“A wedding like no other — swipe through the moments…”',
+      views: '8.6K',
+      viewsNum: 8595,
+      igViews: 8366,
+      fbViews: 229,
+      interactions: '163',
+      interactionsNum: 163,
+      likes: '152',
+      comments: '0',
+      shares: '8',
+      saves: '2',
+      follows: 0
+    },
+    {
+      propKey: 'nature',
+      property: 'Nature Village Resort Pushkar',
+      handle: '@naturevillageresort • Ajmer',
+      date: '26 November',
+      format: 'Carousel Post',
+      caption: '“Some mornings begin slowly. Some paths are lit just enough…”',
+      views: '6.0K',
+      viewsNum: 5957,
+      igViews: 5768,
+      fbViews: 189,
+      interactions: '104',
+      interactionsNum: 104,
+      likes: '72',
+      comments: '0',
+      shares: '14',
+      saves: '16',
+      follows: 2
+    },
+    {
+      propKey: 'nature',
+      property: 'Nature Village Resort Pushkar',
+      handle: '@naturevillageresort • Ajmer',
+      date: '7 October',
+      format: 'Monsoon Reel',
+      caption: '“A resort where every moment feels like home. Escape the crowds and settle into calm…”',
+      views: '4.4K',
+      viewsNum: 4385,
+      igViews: 3891,
+      fbViews: 494,
+      interactions: '100',
+      interactionsNum: 100,
+      likes: '76',
+      comments: '0',
+      shares: '12',
+      saves: '12',
+      follows: 3
+    },
+    {
+      propKey: 'nature',
+      property: 'Nature Village Resort Pushkar',
+      handle: '@naturevillageresort • Ajmer',
+      date: '20 October',
+      format: 'Poolside Reel',
+      caption: '“This is exactly the getaway you and your loved ones deserve. Sun-drenched courtyards…”',
+      views: '3.3K',
+      viewsNum: 3331,
+      igViews: 3145,
+      fbViews: 186,
+      interactions: '86',
+      interactionsNum: 86,
+      likes: '56',
+      comments: '1',
+      shares: '15',
+      saves: '12',
+      follows: 0
+    },
+    // Aranya by Stories (Jaipur)
+    {
+      propKey: 'aranya',
+      property: 'Aranya by Stories',
+      handle: '@aranyabystories • Jaipur',
+      date: '22 September',
+      format: 'Wellness Reel',
+      caption: '“Slow down, disconnect, and let your mind catch up with your body…”',
+      views: '3.5K',
+      viewsNum: 3497,
+      igViews: 3287,
+      fbViews: 210,
+      interactions: '233',
+      interactionsNum: 233,
+      likes: '182',
+      comments: '1',
+      shares: '21',
+      saves: '26',
+      follows: 2
+    },
+    {
+      propKey: 'aranya',
+      property: 'Aranya by Stories',
+      handle: '@aranyabystories • Jaipur',
+      date: '16 August',
+      format: 'Nature Reel',
+      caption: '“Some places remind you that slowing down is also a way of living…”',
+      views: '1.2K',
+      viewsNum: 1204,
+      igViews: 983,
+      fbViews: 221,
+      interactions: '32',
+      interactionsNum: 32,
+      likes: '19',
+      comments: '2',
+      shares: '5',
+      saves: '4',
+      follows: 3
+    },
+    {
+      propKey: 'aranya',
+      property: 'Aranya by Stories',
+      handle: '@aranyabystories • Jaipur',
+      date: '18 August',
+      format: 'Retreat Reel',
+      caption: '“Leaving the noise of the city behind for some quiet time!”',
+      views: '956',
+      viewsNum: 956,
+      igViews: 945,
+      fbViews: 11,
+      interactions: '31',
+      interactionsNum: 31,
+      likes: '17',
+      comments: '9',
+      shares: '2',
+      saves: '2',
+      follows: 0
+    },
+    // Hotel Devraj Niwas Udaipur
+    {
+      propKey: 'devraj',
+      property: 'Hotel Devraj Niwas Udaipur',
+      handle: 'Udaipur, Rajasthan',
+      date: '19 August',
+      format: 'Monsoon Reel',
+      caption: '“Monsoon magic over the City of Lakes. When the skies turn moody and the palace stands timeless…”',
+      views: '1.7K',
+      viewsNum: 1729,
+      igViews: 1264,
+      fbViews: 465,
+      interactions: '81',
+      interactionsNum: 81,
+      likes: '71',
+      comments: '0',
+      shares: '4',
+      saves: '6',
+      follows: 1
+    },
+    {
+      propKey: 'devraj',
+      property: 'Hotel Devraj Niwas Udaipur',
+      handle: 'Udaipur, Rajasthan',
+      date: '17 June',
+      format: 'Heritage Reel',
+      caption: '“A blend of heritage, comfort, and timeless charm…”',
+      views: '1.4K',
+      viewsNum: 1362,
+      igViews: 989,
+      fbViews: 373,
+      interactions: '39',
+      interactionsNum: 39,
+      likes: '28',
+      comments: '0',
+      shares: '7',
+      saves: '4',
+      follows: 0
+    },
+    {
+      propKey: 'devraj',
+      property: 'Hotel Devraj Niwas Udaipur',
+      handle: 'Udaipur, Rajasthan',
+      date: '22 May',
+      format: 'Lake Pichola Reel',
+      caption: '“10 minutes from your room to this. The Lake Pichola boat ride — some things you just have to see…”',
+      views: '1.1K',
+      viewsNum: 1103,
+      igViews: 721,
+      fbViews: 382,
+      interactions: '40',
+      interactionsNum: 40,
+      likes: '24',
+      comments: '0',
+      shares: '12',
+      saves: '4',
+      follows: 0
+    },
+    // The Kablan Resort Ranthambore
+    {
+      propKey: 'kablan',
+      property: 'The Kablan Resort Ranthambore',
+      handle: '@kablanresortranthambore',
+      date: '24 October',
+      format: 'Evening Bonfire Reel',
+      caption: '“Some places just hit different. Chilling under the Ranthambore sky, cozying up around a bonfire…”',
+      views: '1.5K',
+      viewsNum: 1464,
+      igViews: 1177,
+      fbViews: 287,
+      interactions: '48',
+      interactionsNum: 48,
+      likes: '21',
+      comments: '0',
+      shares: '21',
+      saves: '6',
+      follows: 1
+    },
+    {
+      propKey: 'kablan',
+      property: 'The Kablan Resort Ranthambore',
+      handle: '@kablanresortranthambore',
+      date: '2 December',
+      format: 'New Year Post',
+      caption: '“Still figuring out your New Year plan? Stay • Celebrate • Experience…”',
+      views: '1.5K',
+      viewsNum: 1454,
+      igViews: 1382,
+      fbViews: 72,
+      interactions: '33',
+      interactionsNum: 33,
+      likes: '20',
+      comments: '0',
+      shares: '10',
+      saves: '3',
+      follows: 1
+    },
+    {
+      propKey: 'kablan',
+      property: 'The Kablan Resort Ranthambore',
+      handle: '@kablanresortranthambore',
+      date: '7 October',
+      format: 'Jungle Retreat Reel',
+      caption: '“Offline here. Leave the network behind and hold on to the calm of the jungle…”',
+      views: '990',
+      viewsNum: 990,
+      igViews: 924,
+      fbViews: 66,
+      interactions: '29',
+      interactionsNum: 29,
+      likes: '21',
+      comments: '0',
+      shares: '4',
+      saves: '4',
+      follows: 2
+    }
+  ];
+
+  const caseGrid = document.getElementById('case-cards-grid');
+  const caseSummary = document.getElementById('case-summary-strip');
+  const caseFilterBtns = document.querySelectorAll('#case-filter-bar .filter-btn');
+
+  function formatCompact(num) {
+    if (num >= 1000) return `${(num / 1000).toFixed(1)}K`;
+    return String(num);
+  }
+
+  function renderCaseStudies(propFilter = 'all') {
+    if (!caseGrid || !caseSummary) return;
+    const filtered = propFilter === 'all'
+      ? META_CASE_STUDIES
+      : META_CASE_STUDIES.filter((item) => item.propKey === propFilter);
+
+    const totalViews = filtered.reduce((sum, item) => sum + item.viewsNum, 0);
+    const totalInteractions = filtered.reduce((sum, item) => sum + item.interactionsNum, 0);
+    const totalFollows = filtered.reduce((sum, item) => sum + item.follows, 0);
+
+    const labelMap = {
+      all: 'All 5 Hospitality Properties (17 Verified Meta Insights)',
+      anopura: 'Anopura, A Boutique Stay (Jamwa Ramgarh, Jaipur)',
+      nature: 'Nature Village Resort Pushkar (Ajmer)',
+      aranya: 'Aranya by Stories (Jaipur, Rajasthan)',
+      devraj: 'Hotel Devraj Niwas Udaipur',
+      kablan: 'The Kablan Resort Ranthambore'
+    };
+
+    caseSummary.innerHTML = `
+      <div><strong>${labelMap[propFilter] || 'Filtered Portfolio'}</strong></div>
+      <div class="case-summary-stats">
+        <span>Posts Shown: <b>${filtered.length}</b></span>
+        <span>Combined Views: <b>${formatCompact(totalViews)}</b></span>
+        <span>Interactions: <b>${formatCompact(totalInteractions)}</b></span>
+        <span>New Follows: <b>+${totalFollows}</b></span>
+      </div>
+    `;
+
+    caseGrid.innerHTML = '';
+    filtered.forEach((item) => {
+      const totalPlat = Math.max(1, item.igViews + item.fbViews);
+      const igPct = (item.igViews / totalPlat) * 100;
+
+      const card = document.createElement('article');
+      card.className = `case-card tilt-card ${item.featured ? 'featured' : ''}`;
+      card.setAttribute('data-tilt', '');
+      card.innerHTML = `
+        <div class="case-card-head">
+          <div>
+            <div class="case-prop-name">${item.property}</div>
+            <div class="case-prop-meta">${item.format} • ${item.date}</div>
+          </div>
+          <span class="case-views-badge">${item.views} Views</span>
+        </div>
+        <p class="case-caption">${item.caption}</p>
+        <div class="split-bar-wrap">
+          <div class="split-bar-labels">
+            <span>IG: ${item.igViews.toLocaleString('en-IN')}</span>
+            <span>FB: ${item.fbViews.toLocaleString('en-IN')}</span>
+          </div>
+          <div class="split-bar-track" aria-hidden="true">
+            <div class="split-bar-ig" style="width: ${igPct.toFixed(1)}%"></div>
+          </div>
+        </div>
+        ${item.adNote ? `<div class="case-ad-tag">${item.adNote}</div>` : ''}
+        <div class="case-metrics-mini">
+          <div><strong>${item.interactions}</strong><span>Interact.</span></div>
+          <div><strong>${item.likes}</strong><span>Likes</span></div>
+          <div><strong>${item.shares}</strong><span>Shares</span></div>
+          <div><strong>${item.saves}</strong><span>Saves${item.follows ? ` (+${item.follows}F)` : ''}</span></div>
+        </div>
+      `;
+      caseGrid.appendChild(card);
+    });
+
+    bindTiltCards(caseGrid);
+  }
+
+  caseFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const prop = btn.getAttribute('data-prop');
+      caseFilterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCaseStudies(prop);
+    });
+  });
+
+  renderCaseStudies('all');
 
   /* ---------- Skills Category Filter ---------- */
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  const skillFilterBtns = document.querySelectorAll('#skills .filter-btn');
   const skillCards = document.querySelectorAll('.skill-card');
 
-  filterBtns.forEach((btn) => {
+  skillFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter');
-      filterBtns.forEach((b) => b.classList.remove('active'));
+      skillFilterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
       skillCards.forEach((card) => {
