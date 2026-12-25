@@ -756,243 +756,8 @@
   }
 
   /* =========================================================
-     1. AMBIENT HERO 3D SOCIAL MEDIA EXECUTIVE STUDIO STAGE
+     1. CLEAN AMBIENT 3D SILK WAVE & STUDIO DEPTH STAGE
      ========================================================= */
-  function createReelPhoneTexture() {
-    const c = document.createElement('canvas');
-    c.width = 400;
-    c.height = 800;
-    const ctx = c.getContext('2d');
-
-    // Deep midnight-plum gradient background
-    const bg = ctx.createLinearGradient(0, 0, 400, 800);
-    bg.addColorStop(0, '#102833');
-    bg.addColorStop(0.5, '#192231');
-    bg.addColorStop(1, '#09151b');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 400, 800);
-
-    // Subtle Instagram/sunset glow inside screen
-    const glow = ctx.createRadialGradient(200, 310, 20, 200, 310, 220);
-    glow.addColorStop(0, 'rgba(244, 124, 102, 0.42)');
-    glow.addColorStop(0.55, 'rgba(232, 189, 112, 0.18)');
-    glow.addColorStop(1, 'rgba(16, 40, 51, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, 400, 800);
-
-    // Top notch & header
-    ctx.fillStyle = '#071318';
-    ctx.fillRect(140, 18, 120, 22);
-
-    ctx.fillStyle = '#e8bd70';
-    ctx.font = '700 18px "JetBrains Mono", monospace';
-    ctx.fillText('REELS STUDIO • LIVE', 32, 82);
-
-    ctx.fillStyle = '#9db1b8';
-    ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('@anopura.jaipur  •  @naturevillageresort', 32, 108);
-
-    // Central Reel play circle
-    ctx.strokeStyle = 'rgba(232, 189, 112, 0.85)';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(200, 300, 62, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = 'rgba(244, 124, 102, 0.9)';
-    ctx.beginPath();
-    ctx.moveTo(182, 268);
-    ctx.lineTo(234, 300);
-    ctx.lineTo(182, 332);
-    ctx.closePath();
-    ctx.fill();
-
-    // Live KPI pills on reel screen
-    const drawMetricRow = (y, label, val, color) => {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.fillRect(32, y, 336, 54);
-      ctx.fillStyle = color;
-      ctx.fillRect(32, y, 6, 54);
-      ctx.fillStyle = '#9db1b8';
-      ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(label, 54, y + 33);
-      ctx.fillStyle = '#f6f2ea';
-      ctx.font = '700 20px "JetBrains Mono", monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(val, 348, y + 34);
-      ctx.textAlign = 'left';
-    };
-
-    drawMetricRow(420, 'PORTFOLIO VIEWS', '1.4M+', '#e8bd70');
-    drawMetricRow(490, 'QUALIFIED LEADS', '130+', '#4fd1a5');
-    drawMetricRow(560, 'MONTHLY REELS & POSTS', '150+', '#f47c66');
-    drawMetricRow(630, 'META AD COST / VISIT', '₹0.50', '#e8bd70');
-
-    // Bottom engagement bar
-    ctx.fillStyle = '#9db1b8';
-    ctx.font = '600 14px "JetBrains Mono", monospace';
-    ctx.fillText('IG + FB  •  9.6K INTERACTIONS  •  +886 FOLLOWS', 32, 742);
-
-    const tex = new THREE.CanvasTexture(c);
-    tex.needsUpdate = true;
-    return tex;
-  }
-
-  function createSocialBadgeSprite(title, sub, accentHex) {
-    const c = document.createElement('canvas');
-    c.width = 320;
-    c.height = 112;
-    const ctx = c.getContext('2d');
-
-    ctx.fillStyle = 'rgba(8, 22, 29, 0.86)';
-    ctx.strokeStyle = accentHex;
-    ctx.lineWidth = 3;
-
-    const r = 18;
-    const x = 8;
-    const y = 8;
-    const w = 304;
-    const h = 96;
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = accentHex;
-    ctx.font = '700 26px "JetBrains Mono", monospace';
-    ctx.fillText(title, 26, 48);
-
-    ctx.fillStyle = '#d3dfe3';
-    ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(sub, 26, 80);
-
-    const tex = new THREE.CanvasTexture(c);
-    tex.needsUpdate = true;
-    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.92 });
-    const sprite = new THREE.Sprite(mat);
-    sprite.scale.set(2.35, 0.82, 1);
-    return sprite;
-  }
-
-  function createHeartMesh() {
-    const s = new THREE.Shape();
-    s.moveTo(0, 0.25);
-    s.bezierCurveTo(0, 0.25, -0.05, 0.5, -0.32, 0.5);
-    s.bezierCurveTo(-0.68, 0.5, -0.68, 0.05, -0.68, 0.05);
-    s.bezierCurveTo(-0.68, -0.25, -0.35, -0.52, 0, -0.78);
-    s.bezierCurveTo(0.35, -0.52, 0.68, -0.25, 0.68, 0.05);
-    s.bezierCurveTo(0.68, 0.05, 0.68, 0.5, 0.32, 0.5);
-    s.bezierCurveTo(0.05, 0.5, 0, 0.25, 0, 0.25);
-
-    const geo = new THREE.ExtrudeGeometry(s, {
-      depth: 0.16,
-      bevelEnabled: true,
-      bevelSegments: 3,
-      steps: 1,
-      bevelSize: 0.04,
-      bevelThickness: 0.04
-    });
-    geo.center();
-    const mat = new THREE.MeshStandardMaterial({
-      color: 0xf47c66,
-      emissive: 0x5c1f16,
-      metalness: 0.45,
-      roughness: 0.25
-    });
-    return new THREE.Mesh(geo, mat);
-  }
-
-  function createPlayButtonMesh() {
-    const s = new THREE.Shape();
-    s.moveTo(-0.34, 0.42);
-    s.lineTo(0.46, 0);
-    s.lineTo(-0.34, -0.42);
-    s.closePath();
-
-    const geo = new THREE.ExtrudeGeometry(s, {
-      depth: 0.14,
-      bevelEnabled: true,
-      bevelSegments: 2,
-      steps: 1,
-      bevelSize: 0.04,
-      bevelThickness: 0.04
-    });
-    geo.center();
-    const mat = new THREE.MeshStandardMaterial({
-      color: 0xe8bd70,
-      emissive: 0x4d370e,
-      metalness: 0.65,
-      roughness: 0.22
-    });
-    return new THREE.Mesh(geo, mat);
-  }
-
-  function createHashtagMesh() {
-    const group = new THREE.Group();
-    const barGeo = new THREE.BoxGeometry(0.11, 0.95, 0.11);
-    const mat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0e3b54,
-      metalness: 0.6,
-      roughness: 0.22
-    });
-    const v1 = new THREE.Mesh(barGeo, mat);
-    v1.position.x = -0.18;
-    v1.rotation.z = -0.16;
-    const v2 = new THREE.Mesh(barGeo, mat);
-    v2.position.x = 0.18;
-    v2.rotation.z = -0.16;
-    const h1 = new THREE.Mesh(barGeo, mat);
-    h1.rotation.z = Math.PI / 2;
-    h1.position.y = 0.18;
-    const h2 = new THREE.Mesh(barGeo, mat);
-    h2.rotation.z = Math.PI / 2;
-    h2.position.y = -0.18;
-    group.add(v1, v2, h1, h2);
-    return group;
-  }
-
-  function createCommentBubbleMesh() {
-    const s = new THREE.Shape();
-    s.moveTo(-0.45, -0.25);
-    s.lineTo(0.45, -0.25);
-    s.quadraticCurveTo(0.55, -0.25, 0.55, -0.15);
-    s.lineTo(0.55, 0.32);
-    s.quadraticCurveTo(0.55, 0.42, 0.45, 0.42);
-    s.lineTo(-0.45, 0.42);
-    s.quadraticCurveTo(-0.55, 0.42, -0.55, 0.32);
-    s.lineTo(-0.55, -0.15);
-    s.quadraticCurveTo(-0.55, -0.25, -0.45, -0.25);
-    s.lineTo(-0.35, -0.48);
-    s.lineTo(-0.15, -0.25);
-
-    const geo = new THREE.ExtrudeGeometry(s, {
-      depth: 0.14,
-      bevelEnabled: true,
-      bevelSegments: 2,
-      steps: 1,
-      bevelSize: 0.03,
-      bevelThickness: 0.03
-    });
-    geo.center();
-    const mat = new THREE.MeshStandardMaterial({
-      color: 0xa855f7,
-      emissive: 0x3b1263,
-      metalness: 0.5,
-      roughness: 0.25
-    });
-    return new THREE.Mesh(geo, mat);
-  }
-
   function initAmbientHero3D() {
     const canvas = document.getElementById('hero-3d-canvas');
     if (!canvas) return;
@@ -1008,135 +773,59 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.15, 10.2);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 1.4, 10.5);
 
-    scene.add(new THREE.AmbientLight(0xf8f7fc, 0.85));
+    scene.add(new THREE.AmbientLight(0xf8f7fc, 0.8));
 
-    const roseLight = new THREE.PointLight(0xfb7185, 2.5, 28);
+    const roseLight = new THREE.PointLight(0xfb7185, 2.2, 30);
     roseLight.position.set(6, 5, 6);
     scene.add(roseLight);
 
-    const violetLight = new THREE.PointLight(0xa855f7, 2.2, 26);
-    violetLight.position.set(-6, -2, 5);
+    const violetLight = new THREE.PointLight(0xa855f7, 2.0, 30);
+    violetLight.position.set(-6, 3, 5);
     scene.add(violetLight);
 
-    const studioGroup = new THREE.Group();
-    studioGroup.position.set(0, 0.15, -2.0);
-    scene.add(studioGroup);
+    // 1. Sleek Flowing 3D Horizon Wave Mesh (subtle, zero clutter)
+    const waveGeo = new THREE.PlaneGeometry(26, 14, 48, 26);
+    waveGeo.rotateX(-Math.PI * 0.42);
+    const wavePos = waveGeo.attributes.position;
+    const baseY = new Float32Array(wavePos.count);
+    for (let i = 0; i < wavePos.count; i++) {
+      baseY[i] = wavePos.getY(i);
+    }
 
-    // 1. Central 3D Vertical Reel Smartphone (placed in visible gap between hero copy & right deck)
-    const phoneGroup = new THREE.Group();
-    phoneGroup.position.set(-0.35, 0.15, 0.4);
-    const bodyGeo = new THREE.BoxGeometry(1.75, 3.45, 0.16);
-    const bodyMat = new THREE.MeshStandardMaterial({
-      color: 0x1a133d,
-      metalness: 0.75,
-      roughness: 0.2
+    const waveMat = new THREE.MeshBasicMaterial({
+      color: 0xa855f7,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.16
     });
-    const phoneBody = new THREE.Mesh(bodyGeo, bodyMat);
-    phoneGroup.add(phoneBody);
+    const waveMesh = new THREE.Mesh(waveGeo, waveMat);
+    waveMesh.position.set(0, -2.1, -2.5);
+    scene.add(waveMesh);
 
-    // Instagram-gradient neon rim around smartphone
-    const rimEdges = new THREE.EdgesGeometry(bodyGeo);
-    const rimLine = new THREE.LineSegments(
-      rimEdges,
-      new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.95 })
-    );
-    phoneGroup.add(rimLine);
-
-    // Glowing 9:16 Reels Studio screen (front & back so rotation always shows content)
-    const screenTex = createReelPhoneTexture();
-    const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
-    const frontScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.25), screenMat);
-    frontScreen.position.z = 0.085;
-    phoneGroup.add(frontScreen);
-
-    const backScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.25), screenMat);
-    backScreen.position.z = -0.085;
-    backScreen.rotation.y = Math.PI;
-    phoneGroup.add(backScreen);
-
-    studioGroup.add(phoneGroup);
-
-    // 2. Wide Orbiting Signal Rings spanning the visible viewport
-    const ring1 = new THREE.Mesh(
-      new THREE.TorusGeometry(4.4, 0.028, 16, 120),
-      new THREE.MeshBasicMaterial({ color: 0xe1306c, transparent: true, opacity: 0.42 })
-    );
-    ring1.rotation.x = Math.PI * 0.42;
-    ring1.rotation.y = 0.18;
-    studioGroup.add(ring1);
-
-    const ring2 = new THREE.Mesh(
-      new THREE.TorusGeometry(5.5, 0.024, 16, 120),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34 })
-    );
-    ring2.rotation.x = -Math.PI * 0.36;
-    ring2.rotation.y = -0.24;
-    studioGroup.add(ring2);
-
-    // 3. Extruded 3D Social Media Executive Icons (Heart, Play Reel, Hashtag #, Comment DM, Analytics Bars)
-    const heartMesh = createHeartMesh();
-    heartMesh.scale.setScalar(0.85);
-    studioGroup.add(heartMesh);
-
-    const playMesh = createPlayButtonMesh();
-    playMesh.scale.setScalar(0.88);
-    studioGroup.add(playMesh);
-
-    const hashtagMesh = createHashtagMesh();
-    hashtagMesh.scale.setScalar(1.05);
-    studioGroup.add(hashtagMesh);
-
-    const commentMesh = createCommentBubbleMesh();
-    commentMesh.scale.setScalar(0.92);
-    studioGroup.add(commentMesh);
-
-    const chartGroup = new THREE.Group();
-    [0.5, 0.9, 1.35].forEach((h, i) => {
-      const bar = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, h, 0.22),
+    // 2. Three Minimalist Floating 3D Creator Orbs
+    const orbConfigs = [
+      { radius: 0.95, color: 0xe1306c, emissive: 0x4b0d26, x: -5.2, y: 1.6, z: -3.2, speed: 0.45 },
+      { radius: 1.25, color: 0x7c3aed, emissive: 0x261057, x: 5.4, y: -0.6, z: -4.2, speed: 0.35 },
+      { radius: 0.65, color: 0x38bdf8, emissive: 0x0b364d, x: 0.8, y: 2.8, z: -5.0, speed: 0.55 }
+    ];
+    const orbs = orbConfigs.map((cfg) => {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(cfg.radius, 36, 36),
         new THREE.MeshStandardMaterial({
-          color: i === 2 ? 0x34d399 : 0xfbbf24,
-          emissive: i === 2 ? 0x125e43 : 0x6b4b09,
-          metalness: 0.55,
-          roughness: 0.22
+          color: cfg.color,
+          emissive: cfg.emissive,
+          metalness: 0.35,
+          roughness: 0.25,
+          transparent: true,
+          opacity: 0.48
         })
       );
-      bar.position.set((i - 1) * 0.3, h / 2 - 0.45, 0);
-      chartGroup.add(bar);
-    });
-    studioGroup.add(chartGroup);
-
-    // 4. Wide Orbiting Social Media Executive KPI Badges (visible around margins & open areas)
-    const badges = [
-      { sprite: createSocialBadgeSprite('SOCIAL MEDIA EXEC', 'Instagram & Facebook', '#fb7185'), angle: 0.25, rx: 5.4, ry: 2.3, speed: 0.16 },
-      { sprite: createSocialBadgeSprite('1.4M+ VIEWS', 'Reels & Content Strategy', '#fbbf24'), angle: 1.5, rx: 5.8, ry: 2.6, speed: 0.14 },
-      { sprite: createSocialBadgeSprite('META ADS MANAGER', '₹0.50 / Profile Visit', '#38bdf8'), angle: 2.8, rx: 5.5, ry: 2.2, speed: 0.17 },
-      { sprite: createSocialBadgeSprite('150+ REELS / MO', 'Content Calendars', '#a855f7'), angle: 4.1, rx: 5.9, ry: 2.4, speed: 0.15 },
-      { sprite: createSocialBadgeSprite('130+ LEADS', 'Influencers & ROI', '#34d399'), angle: 5.3, rx: 5.2, ry: 2.5, speed: 0.18 }
-    ];
-    badges.forEach((b) => studioGroup.add(b.sprite));
-
-    // 5. Floating Social Signal Nodes (Instagram Rose, Reels Violet, Meta Blue)
-    const signalColors = [0xfb7185, 0xa855f7, 0x38bdf8];
-    const signalGroups = signalColors.map((hex) => {
-      const count = 65;
-      const positions = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 26;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 14 - 3;
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const pts = new THREE.Points(
-        geo,
-        new THREE.PointsMaterial({ color: hex, size: 0.10, transparent: true, opacity: 0.62 })
-      );
-      scene.add(pts);
-      return pts;
+      mesh.position.set(cfg.x, cfg.y, cfg.z);
+      scene.add(mesh);
+      return { mesh, cfg };
     });
 
     let pointerX = 0;
@@ -1160,51 +849,23 @@
       const scrollFactor = Math.min(1, window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight));
 
       if (!prefersReducedMotion) {
-        phoneGroup.rotation.y = Math.sin(t * 0.45) * 0.55 + pointerX * 0.35;
-        phoneGroup.rotation.x = Math.cos(t * 0.35) * 0.1 - pointerY * 0.2;
-        phoneGroup.position.y = 0.15 + Math.sin(t * 0.9) * 0.18;
+        for (let i = 0; i < wavePos.count; i++) {
+          const x = wavePos.getX(i);
+          const z = wavePos.getZ(i);
+          const offset = Math.sin(x * 0.35 + t * 0.9) * 0.42 + Math.cos(z * 0.45 + t * 0.7) * 0.35;
+          wavePos.setY(i, baseY[i] + offset);
+        }
+        wavePos.needsUpdate = true;
 
-        ring1.rotation.z = t * 0.15;
-        ring2.rotation.z = -t * 0.12;
-
-        // Orbit extruded 3D social icons widely across visible screen space
-        heartMesh.position.set(Math.cos(t * 0.42) * 4.9, Math.sin(t * 0.65) * 2.2, Math.sin(t * 0.42) * 1.8);
-        heartMesh.rotation.y = t * 0.9;
-
-        playMesh.position.set(Math.cos(t * 0.38 + 1.3) * 5.2, Math.sin(t * 0.55 + 1.1) * 2.1, Math.sin(t * 0.38 + 1.3) * 1.8);
-        playMesh.rotation.y = -t * 0.75;
-
-        hashtagMesh.position.set(Math.cos(t * 0.36 + 2.7) * 5.0, Math.sin(t * 0.6 + 0.5) * 2.3, Math.sin(t * 0.36 + 2.7) * 1.8);
-        hashtagMesh.rotation.y = t * 0.65;
-        hashtagMesh.rotation.x = Math.sin(t * 0.5) * 0.25;
-
-        commentMesh.position.set(Math.cos(t * 0.4 + 4.0) * 5.1, Math.sin(t * 0.52 + 2.4) * 2.0, Math.sin(t * 0.4 + 4.0) * 1.8);
-        commentMesh.rotation.y = -t * 0.6;
-
-        chartGroup.position.set(Math.cos(t * 0.35 + 5.2) * 4.8, Math.sin(t * 0.48 + 2.0) * 2.1, Math.sin(t * 0.35 + 5.2) * 1.8);
-        chartGroup.rotation.y = t * 0.55;
-
-        badges.forEach((b) => {
-          const a = b.angle + t * b.speed;
-          b.sprite.position.set(
-            Math.cos(a) * b.rx,
-            Math.sin(a * 1.2) * b.ry,
-            Math.sin(a) * 1.5 - 0.5
-          );
+        orbs.forEach(({ mesh, cfg }, idx) => {
+          mesh.position.y = cfg.y + Math.sin(t * cfg.speed + idx * 2) * 0.45 - scrollFactor * 0.8;
+          mesh.position.x = cfg.x + Math.cos(t * cfg.speed * 0.7 + idx) * 0.25;
         });
-
-        signalGroups.forEach((pts, idx) => {
-          pts.rotation.y = t * (0.018 + idx * 0.006) + pointerX * 0.05;
-        });
-
-        // Subtle vertical parallax on scroll while staying centered across sections
-        studioGroup.position.y = 0.15 - Math.sin(scrollFactor * Math.PI) * 0.5;
-        studioGroup.position.x = window.innerWidth < 900 ? 0 : Math.sin(scrollFactor * Math.PI) * 0.5;
       }
 
-      camera.position.x += (pointerX * 0.5 - camera.position.x) * 0.04;
-      camera.position.y += (-pointerY * 0.35 + 0.15 - camera.position.y) * 0.04;
-      camera.lookAt(0, 0, -1.5);
+      camera.position.x += (pointerX * 0.45 - camera.position.x) * 0.035;
+      camera.position.y += (-pointerY * 0.3 + 1.4 - camera.position.y) * 0.035;
+      camera.lookAt(0, -0.3, -2);
 
       renderer.render(scene, camera);
     }
