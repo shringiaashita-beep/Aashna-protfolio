@@ -146,9 +146,9 @@
   }
   bindTiltCards();
 
-  /* ---------- Meta Business Suite 17-Post Case Studies ---------- */
+  /* ---------- Meta Business Suite 15-Post Case Studies ---------- */
   const META_CASE_STUDIES = [
-    // Anopura, A Boutique Stay (Jaipur)
+    // Anopura, A Boutique Stay (Jaipur) — #1 Best Performing Post
     {
       propKey: 'anopura',
       property: 'Anopura, A Boutique Stay',
@@ -168,46 +168,6 @@
       saves: '1.8K',
       follows: 886,
       featured: true
-    },
-    {
-      propKey: 'anopura',
-      property: 'Anopura, A Boutique Stay',
-      handle: '@anopura.jaipur • Jamwa Ramgarh',
-      date: '29 August',
-      format: 'Boosted Wedding Carousel',
-      caption: '“The most memorable moments are the ones shared with the people we call our own…”',
-      views: '15.3K',
-      viewsNum: 15275,
-      igViews: 15096,
-      fbViews: 179,
-      interactions: '447',
-      interactionsNum: 447,
-      likes: '419',
-      comments: '0',
-      shares: '11',
-      saves: '14',
-      follows: 8,
-      adNote: 'Meta Ad (Traffic-Anopura | Wedding): 2,036 visits @ ₹0.50/visit (₹1,017.85 spent)',
-      featured: true
-    },
-    {
-      propKey: 'anopura',
-      property: 'Anopura, A Boutique Stay',
-      handle: '@anopura.jaipur • Jamwa Ramgarh',
-      date: '13 August',
-      format: 'Monsoon Post',
-      caption: '“It dances today, my heart, like a peacock it dances, it dances…”',
-      views: '12.9K',
-      viewsNum: 12905,
-      igViews: 12759,
-      fbViews: 146,
-      interactions: '161',
-      interactionsNum: 161,
-      likes: '111',
-      comments: '1',
-      shares: '19',
-      saves: '28',
-      follows: 0
     },
     // Nature Village Resort Pushkar
     {
@@ -501,7 +461,7 @@
     const totalFollows = filtered.reduce((sum, item) => sum + item.follows, 0);
 
     const labelMap = {
-      all: 'All 5 Hospitality Properties (17 Verified Meta Insights)',
+      all: 'All 5 Hospitality Properties (15 Verified Meta Insights)',
       anopura: 'Anopura, A Boutique Stay (Jamwa Ramgarh, Jaipur)',
       nature: 'Nature Village Resort Pushkar (Ajmer)',
       aranya: 'Aranya by Stories (Jaipur, Rajasthan)',
